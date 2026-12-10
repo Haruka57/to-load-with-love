@@ -13,6 +13,40 @@
 
 双击 `index.html`。
 
+## 部署到 GitHub Pages
+
+这个文件夹已经是 git 仓库，`main` 分支已经提交好。
+
+1. 在 GitHub 新建一个 **Public** 仓库，例如 `load-couple-page`，不要勾选初始化 README。
+2. 在本文件夹执行：
+
+```bash
+git remote add origin https://github.com/你的用户名/load-couple-page.git
+git push -u origin main
+```
+
+3. 仓库 **Settings → Pages**：
+   - Source: `Deploy from a branch`
+   - Branch: `main`
+   - Folder: `/ (root)`
+   - 保存
+
+4. 等 1–3 分钟，访问：
+
+```text
+https://你的用户名.github.io/load-couple-page/
+```
+
+之后更新页面：
+
+```bash
+git add -A
+git commit -m "Update page"
+git push
+```
+
+注意：免费 GitHub Pages 的仓库必须是公开的，聊天截图、`repo.docx` 和音乐都会变成公开文件；`noindex` 只能避免被搜索引擎收录，不能阻止别人直接访问。
+
 ## 素材
 
 已经放好：
