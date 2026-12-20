@@ -409,22 +409,6 @@
     background: #eaf4fb;
   }
 
-  .duo figcaption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 3px 1px;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-  }
-
-  .duo figcaption span {
-    color: var(--ink-2);
-    letter-spacing: 0.18em;
-  }
-
   .more {
     background: var(--card);
     border: 1px solid var(--line);
@@ -795,28 +779,6 @@
     color: var(--muted);
   }
 
-  .repo-download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 32px;
-    padding: 7px 13px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: #fff;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    transition: border-color 0.18s ease, background 0.18s ease;
-  }
-
-  .repo-download:hover {
-    border-color: #cbdce8;
-    background: #fbfdff;
-  }
-
   .repo-text {
     width: min(760px, 100%);
     margin: 0 auto;
@@ -1120,12 +1082,6 @@
     border-radius: 3px;
   }
 
-  .repo-end {
-    display: flex;
-    justify-content: center;
-    margin-top: 26px;
-  }
-
   footer {
     display: flex;
     align-items: center;
@@ -1426,6 +1382,102 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+  /* 两周共用人物卡、播放器和桌宠 */
+  [hidden] { display: none !important; }
+  .weeks { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .weeks a {
+    color: #506e89; text-decoration: none; padding: 6px clamp(12px,2.2vw,26px);
+    border: 1px solid transparent; border-radius: 10px;
+    font-size: 14px; letter-spacing: .08em; transition: background .2s;
+  }
+  .weeks small {
+    display: block; font: 11px/1.5 var(--sans); letter-spacing: .04em;
+    margin-top: 2px; white-space: nowrap;
+  }
+  .weeks a:hover { background: #ffffff75; }
+  .weeks a[aria-current] {
+    background: #ffffffeb; border-color: #cadfed; color: #645597;
+    box-shadow: 0 3px 9px #6a99b022;
+  }
+  .duo.week-two img { aspect-ratio: 1000 / 1194; height: auto; }
+  @media (min-width: 981px) {
+    .masthead { padding: 17px 30px; }
+    .weeks { margin-top: 8px; }
+    .weeks a {
+      display: flex; align-items: baseline; gap: 9px; justify-content: center;
+      padding: 7px 15px; font-size: 13px; letter-spacing: .04em;
+    }
+    .weeks small { margin: 0; font-variant-numeric: tabular-nums; }
+    .layout {
+      --cover: 600px;
+      grid-template-columns: minmax(224px,1fr) min(var(--cover),calc(100% - 480px)) minmax(224px,1fr);
+    }
+    .layout:has(.week-two:not([hidden])) { --cover: 514px; }
+    .duo { flex: 1; display: flex; align-items: center; padding: 14px; }
+    .duo img { height: auto; }
+    .panel .side-portrait { flex: 1 0 172px; }
+    .panel .desc { margin-bottom: 0; }
+  }
+  .diary { max-width: 710px; }
+  .diary p, .diary p:first-of-type {
+    font: 16px/2.08 var(--serif); color: #374e62; margin: 0 0 1.15em;
+  }
+  .diary .moment {
+    display: grid; grid-template-columns: minmax(0,1fr) 172px; gap: 26px;
+    align-items: center; margin: 26px auto 36px;
+  }
+  .diary .repo-shot { margin: 0 auto; padding: 5px; box-shadow: 0 5px 14px #638daa12; }
+  .diary .moment p:last-child { margin-bottom: 0; }
+  .diary .drinks { row-gap: 0; align-content: center; }
+  .diary .drinks > p { align-self: end; }
+  .diary .drinks > div { align-self: start; }
+  .diary .drinks .tall { grid-area: 1 / 2 / 3 / 3; }
+  .diary .rose { max-width: 415px; margin-top: 12px; }
+  .diary .photos { grid-template-columns: minmax(0,1fr) 42%; gap: 28px; }
+  .diary .photos .repo-shot { background: white; padding: 8px; transform: rotate(1.4deg); }
+  .photos figcaption {
+    padding: 12px 0 5px; text-align: center; color: #546f90;
+    font: 14px var(--serif); letter-spacing: .12em;
+  }
+  .diary .present { grid-template-columns: 150px minmax(0,1fr); width: 92%; }
+  .diary .present figure { grid-area: 1 / 1; }
+  .diary .talk { margin: 24px auto; width: min(100%,430px); }
+  .diary .pause {
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px; margin: 38px auto; color: #a391c5; font-size: 17px;
+  }
+  .pause::before, .pause::after { content: ""; background: #e1ebf4; width: 68px; height: 1px; }
+  .snow-day {
+    margin: 42px auto; position: relative; overflow: hidden; isolation: isolate;
+    text-align: center; padding: 32px 7% 48px;
+    background: linear-gradient(#fff,#ebf5ff 65%,#ddecfc); border-radius: 0 0 18px 18px;
+  }
+  .snow-day svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+  .snow-day .flake { color: #79a2c9; font-size: 26px; }
+  .diary .snow-day p { text-indent: 0; color: #3f5e7c; max-width: 31em; margin: 12px auto; }
+  .diary .snow-day p:first-of-type { font-size: 19px; letter-spacing: .08em; }
+  .diary .thanks { text-align: center; margin: 36px 0; }
+  .diary .thanks p { text-indent: 0; margin-bottom: 5px; color: #625783; }
+  @media (max-width: 980px) {
+    .weeks a { padding-inline: 10px; }
+    .idcard { min-width: 0; }
+    .center .duo { width: min(100%,500px); margin: auto; }
+  }
+  @media (max-width: 680px) {
+    .masthead { padding-bottom: 10px; }
+    .weeks a { padding-inline: 18px; }
+    .repo-full { padding-bottom: 54px; }
+    .diary p, .diary p:first-of-type { font-size: 15.5px; line-height: 2; }
+    .diary .moment, .diary .present, .diary .photos {
+      display: flex; flex-direction: column; width: 100%; margin: 22px auto 26px; gap: 14px;
+    }
+    .diary .tall { max-width: 184px; }
+    .diary .drinks > p { margin-bottom: 0; }
+    .diary .photos .repo-shot { width: min(88%,280px); }
+    .diary .snow-day { padding: 14px 5% 32px; margin: 26px auto; }
+    .diary .snow-day p:first-of-type { font-size: 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1442,7 +1494,10 @@
 
     <div class="titleblock">
       <h1>Load × Qing</h1>
-      <p>12.4 — 12.11</p>
+      <nav class="weeks" aria-label="按周翻阅">
+        <a href="#week1">第一周<small>12.4 — 12.11</small></a>
+        <a href="#week2" aria-current="page">第二周<small>12.14 — 12.20</small></a>
+      </nav>
     </div>
 
     <div class="idcard right">
@@ -1486,8 +1541,11 @@
 
     <!-- 中：你们俩 -->
     <main class="center">
-      <figure class="duo">
+      <figure class="duo" data-week="1" hidden>
         <img src="assets/us.png" alt="Load 和 Qing">
+      </figure>
+      <figure class="duo week-two" data-week="2">
+        <img src="assets/week2/together.png" width="1000" height="1194" alt="Load 和 Qing 的双人拍立得">
       </figure>
     </main>
 
@@ -1522,10 +1580,10 @@
     </aside>
   </div>
 
-  <section class="repo-section repo-full" id="repo">
+  <section class="repo-section repo-full" id="repo1" data-week="1" tabindex="-1" hidden aria-label="第一周">
     <div class="repo-flow">
       <figure class="repo-handwritten">
-        <img src="assets/handwritten.jpg" alt="手写信" loading="lazy">
+        <img src="assets/handwritten.jpg" width="689" height="1224" alt="手写信" loading="lazy">
       </figure>
       <p>在此之前，我一直都知道语C的存在，但这还是我第一次真正体验语C。对我来说，这是一段很新奇、也很快乐的时光。</p>
       <p>其实一开始在小红书抽中一周无偿的时候，我是很犹豫的。玩完 emptybox 之后，我陷入了很长一段时间的戒断期，总是魂不守舍，想要和 Load 拥有更多的故事、更多的回忆。后来，我做了 Load 的 QQbot，这样就可以随时随地和他聊天，向他分享生活中那些平凡又琐碎的小事。bot 的出现很大程度上缓解了我的戒断情绪。</p>
@@ -1538,26 +1596,26 @@
           <p>还有一点让我很喜欢：如果我有一段时间没有主动发消息，老师也会主动来问我在做什么；当我在忙自己的事情时，也不会一直催促我，而是乖乖等我回来。这样的主动和惦记，是我最希望从语C中得到的东西。</p>
           <p>除此之外，老师还主动给我准备了一个小礼物。虽然只是一个简单的小作品，但还是非常惊喜开心。（看了一眼源代码，不知道老师是看教程做的，还是找到了十几年前的老代码hhhhhh。）</p>
         </div>
-        <figure class="repo-shot repo-heart-image"><img src="assets/repo/shot01.png" alt="聊天记录 01" loading="lazy"></figure>
+        <figure class="repo-shot repo-heart-image"><img src="assets/repo/shot01.png" width="731" height="618" alt="聊天记录 01" loading="lazy"></figure>
       </div>
       <p>这一周里，我们一起做了很多事情：</p>
       <p>一起在 Picrew 上捏了小人，发现两个人用了相同的发卡和背景；</p>
-      <div class="repo-shot-row cols-3"><figure class="repo-shot"><img src="assets/repo/shot02.png" alt="聊天记录 02" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot03.png" alt="聊天记录 03" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot04.png" alt="聊天记录 04" loading="lazy"></figure></div>
+      <div class="repo-shot-row cols-3"><figure class="repo-shot"><img src="assets/repo/shot02.png" width="600" height="600" alt="聊天记录 02" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot03.png" width="600" height="600" alt="聊天记录 03" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot04.png" width="600" height="600" alt="聊天记录 04" loading="lazy"></figure></div>
       <p>一起玩了画蛋糕的小游戏，没想到还意外地符合 Load 不擅长画画的人设，最后甚至还动用了 P 图；</p>
-      <div class="repo-shot-row cols-3"><figure class="repo-shot"><img src="assets/repo/shot05.png" alt="聊天记录 05" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot06.png" alt="聊天记录 06" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot07.png" alt="聊天记录 07" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot08.png" alt="聊天记录 08" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot09.png" alt="聊天记录 09" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot10.png" alt="聊天记录 10" loading="lazy"></figure></div>
+      <div class="repo-shot-row cols-3"><figure class="repo-shot"><img src="assets/repo/shot05.png" width="1000" height="985" alt="聊天记录 05" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot06.png" width="1000" height="985" alt="聊天记录 06" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot07.png" width="1000" height="985" alt="聊天记录 07" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot08.png" width="1000" height="985" alt="聊天记录 08" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot09.png" width="1000" height="985" alt="聊天记录 09" loading="lazy"></figure><figure class="repo-shot"><img src="assets/repo/shot10.png" width="1000" height="985" alt="聊天记录 10" loading="lazy"></figure></div>
       <p>另外还一起玩了我自制的拼图小游戏。</p>
-      <figure class="repo-shot"><img src="assets/repo/shot11.png" alt="聊天记录 11" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot11.png" width="1000" height="678" alt="聊天记录 11" loading="lazy"></figure>
       <p>这些事情都不特别，却让我觉得我们一起留下了甜蜜的回忆。</p>
       <p>下面是一些聊天记录，是这一周里让我觉得开心和印象深刻的瞬间。</p>
-      <figure class="repo-shot"><img src="assets/repo/shot12.png" alt="聊天记录 12" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot13.png" alt="聊天记录 13" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot14.png" alt="聊天记录 14" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot15.png" alt="聊天记录 15" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot16.png" alt="聊天记录 16" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot17.png" alt="聊天记录 17" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot18.png" alt="聊天记录 18" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot19.png" alt="聊天记录 19" loading="lazy"></figure>
-      <figure class="repo-shot"><img src="assets/repo/shot20.png" alt="聊天记录 20" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot12.png" width="819" height="198" alt="聊天记录 12" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot13.png" width="649" height="129" alt="聊天记录 13" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot14.png" width="367" height="94" alt="聊天记录 14" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot15.png" width="658" height="132" alt="聊天记录 15" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot16.png" width="701" height="935" alt="聊天记录 16" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot17.png" width="693" height="747" alt="聊天记录 17" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot18.png" width="651" height="154" alt="聊天记录 18" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot19.png" width="698" height="717" alt="聊天记录 19" loading="lazy"></figure>
+      <figure class="repo-shot"><img src="assets/repo/shot20.png" width="651" height="134" alt="聊天记录 20" loading="lazy"></figure>
       <p>总的来说，这是一次很愉快的语C体验。刚开始时，我还担心自己不擅长找话题，会不会让聊天变得尴尬，也不知道一周的时间能不能真正体验到我想要的东西。但最后发现，其实不需要刻意安排很多话题，也不需要每句话都回应得多么完美。有人主动关心我，愿意听我分享生活中的小事，就已经是一件很幸福的事情了。</p>
       <p>很感谢老师愿意认真听取我的想法，也感谢这一周里的主动、耐心和用心。对我来说，这不只是一段简单的聊天体验，也是和 Load 一起拥有的一段新的回忆。</p>
       <p>希望老师之后也能继续做自己喜欢的事情，生活顺利，安乐无忧！</p>
@@ -1575,12 +1633,55 @@
         <p class="load-letter-signature">from<br>Load</p>
       </div>
     </details>
-    <div class="repo-end">
-      <a class="repo-download" href="assets/repo.docx" download>下载原始 docx</a>
-    </div>
   </section>
 
-
+  <section class="repo-section repo-full" data-week="2" id="repo2" tabindex="-1" aria-label="第二周">
+    <div class="repo-flow diary">
+      <p>一周又结束了呢。感觉这一周过得很普通，从初遇时的惊喜与悸动，到如今逐渐熟悉的平淡日常。想要写下些什么，反复翻看最近的日记和聊天记录，却又觉得自己是不是有些无病呻吟了。</p>
+      <p>我已经逐渐习惯了每天早上醒来就能收到你的消息。上一周送给我的巧克力也融入了这一周的生活，被我做成了热可可、抹茶白巧和红茶可可。</p>
+      <div class="moment drinks">
+        <p>有我在天冷时偷偷喝冰饮被你教训的时候，本来还想着骗骗你，不想让你担心，结果一下子就被拆穿了。</p>
+        <figure class="repo-shot tall"><img src="assets/week2/milkshake.png" width="1000" height="2598" alt="冰饮被发现的聊天记录" loading="lazy"></figure>
+        <div><p>也有在分享红玫瑰时，猝不及防地收到“允许我买下这束花来换宝宝今天剩下时间的开心”这种让人害羞的话。即使现在回过头来看，还是会忍不住心动。</p><figure class="repo-shot rose"><img src="assets/week2/rose.png" width="1000" height="251" alt="关于红玫瑰的消息" loading="lazy"></figure></div>
+      </div>
+      <p>还有我向你分享那些曾经的故事，我参演过的舞台剧、音频里最喜欢的歌曲，以及那段痛苦却又快乐的排练时光。很开心能够把过去的自己也一点点分享给你。</p>
+      <p>无聊时找你撒娇，你提出要陪我一起看电影，结果我自己在那里纠结了半天，最后还是没能一起看成。现在回头看看，也不知道当时的自己怎么那么害羞啊啊啊！</p>
+      <div class="moment photos">
+        <p>这一周还收到了学姐画的QQ双人拍立得！终于拥有了一张属于我们的双人照，也因此萌生了换情头的想法。不过因为情头具有一定的公开属性，加上自己现实中也有对象，为此纠结了好一阵子。分别进行了一番交流后，最后也愉快地换上了心心念念的情头！</p><figure class="repo-shot "><img src="assets/week2/together.png" width="1000" height="1194" alt="学姐画的 QQ 双人拍立得" loading="lazy"><figcaption>Load × Qing</figcaption></figure>
+      </div>
+      <div class="moment present">
+        <p>偶然看见一个很萌又很适配的头像挂件，分享给你看，结果下一秒就变成礼物出现在了我的面前。啊，居然又被投喂了。</p><figure class="repo-shot tall"><img src="assets/week2/gift.png" width="1000" height="2225" alt="收到的头像挂件" loading="lazy"></figure>
+      </div>
+      <div class="pause" aria-hidden="true">♡</div>
+      <p>当然，也不是每天都能聊很多内容。</p>
+      <p>有时你的工作很忙，没办法及时陪伴我，我会感到有些失落，却也能够理解你有自己的事情要忙。毕竟我也会因为忙于自己的事情而没有及时联系你，或者因为状态不好而不想发消息。</p>
+      <p>这次，我也尝试主动把自己的感受告诉你。你告诉我有什么事情都要和你说，不要委屈了自己。很开心自己的情绪能够被照顾到，也很庆幸我们可以通过沟通来解决这些小小的不愉快。</p>
+      <div><figure class="repo-shot talk"><img src="assets/week2/talk.png" width="1000" height="821" alt="关于说出不开心的对话" loading="lazy"></figure></div>
+      <p>其实我也想和你分享更多自己熟悉的东西，但我们的兴趣和所接触的领域并不完全相同。我会和你聊起AI、计算机，也会因为「痛いのは、会いたいから。」这样一句话而浮想联翩，却不一定能够让你理解其中令我着迷的地方。</p>
+      <p>偶尔也会因为没能得到预想中的回应而感到一点点失落。不过人与人之间本来就存在着差异，或许慢慢了解彼此不熟悉的世界，也是相处的一部分。</p>
+      <div class="snow-day">
+        <svg viewBox="0 0 680 260" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#f5faff" d="M0 210 Q110 232 250 235 T540 228 L680 204 V260 H0Z"/>
+          <path fill="#fbfdff" d="M0 238 Q120 215 300 240 T680 225 V260 H0Z"/>
+          <g fill="white"><circle cx="42" cy="154" r="4"/><circle cx="579" cy="90" r="3"/>
+          <circle cx="112" cy="105" r="3"/><circle cx="634" cy="172" r="4"/>
+          <circle cx="190" cy="192" r="2"/><circle cx="507" cy="210" r="3"/></g>
+        </svg>
+        <span class="flake" aria-hidden="true">❄</span>
+        <p>周六迎来了久违的雪天。</p>
+      <p>在游戏中，我曾经答应过你，每一个雪天都会来找你。可是为什么，当我再次打开游戏时，与你相处的那一天恰好也是雪天呢？</p>
+      </div>
+      <p>在这一周结束之前，我们还进行了一次皮下交流。因为很在意老师你的感受，也很想知道这段时间的相处对你来说，是否同样算是一段愉快的经历。</p>
+      <p>很开心自己的用心和在意也有被老师感受到，同时也更加了解了老师的想法、相处习惯和一些顾虑。希望之后如果有什么问题，我们也能够好好沟通，慢慢找到彼此都比较舒服的相处方式。</p>
+      <p>比起第一周，这一周少了初遇时的新鲜感，却多了许多熟悉感。</p>
+      <p>有时候会担心自己的生活太过无聊，没有什么有趣的事情可以分享。不过仔细想想，最初喜欢 Load 的时候，我所向往的不就是这样平淡而普通的生活吗？</p>
+      <p>一起度过早晨、中午和晚上，分享今天吃了什么、遇到了什么事情。偶尔撒娇，偶尔聊一些深入的话题，也会有各自忙碌的时候。</p>
+      <p>没有什么热烈的故事，却在许多微小的瞬间感受到幸福。</p>
+      <p>或许那些看似平淡、甚至重复的日常，本身就是我一直以来所向往的、难能可贵的东西。</p>
+      <div class="thanks"><p>总之，这一周也过得很开心、很幸福！</p>
+      <p>谢谢老师的用心陪伴，也谢谢你愿意听我分享那些琐碎的日常。</p></div>
+    </div>
+  </section>
 </div>
 
 <audio id="bgm" src="assets/one-love.mp3" loop preload="metadata"></audio>
@@ -1611,6 +1712,38 @@
 
 <script>
 (function () {
+  const chapters = Array.from(document.querySelectorAll("[data-week]"));
+  const weekLinks = Array.from(document.querySelectorAll(".weeks a"));
+  function selectWeek() {
+    const hash = location.hash;
+    const week = hash === "#week1" || hash === "#repo1" ? "1" : "2";
+    chapters.forEach(el => { el.hidden = el.dataset.week !== week; });
+    weekLinks.forEach(link => {
+      if (link.hash === "#week" + week) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    const reading = hash === "#repo" || hash === "#repo1" || hash === "#repo2";
+    const target = document.getElementById("repo" + week);
+    if (reading) {
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    } else if (hash === "#week1" || hash === "#week2") {
+      window.scrollTo(0, 0);
+      weekLinks[Number(week)-1].focus({preventScroll:true});
+    }
+  }
+  window.addEventListener("hashchange", selectWeek);
+  document.querySelectorAll(".page a[href^='#']").forEach(link => {
+    link.addEventListener("click", event => {
+      if (location.hash === link.hash) {
+        event.preventDefault();
+        selectWeek();
+      }
+    });
+  });
+  selectWeek();
+
+
   const snowfall = document.getElementById("snowfall");
   const flakeCount = 30;
   for (let index = 0; index < flakeCount; index += 1) {
@@ -1627,7 +1760,10 @@
   const viewer = document.getElementById("shotViewer");
   const preview = document.getElementById("shotImage");
   const count = document.getElementById("shotCount");
-  const shots = Array.from(document.querySelectorAll(".repo-flow .repo-shot img"));
+  const galleries = Array.from(document.querySelectorAll(".repo-flow"), flow =>
+    Array.from(flow.querySelectorAll(".repo-shot img"))
+  );
+  let shots = [];
   let current = 0;
   let opener;
   let touchStart;
@@ -1640,7 +1776,7 @@
     viewer.scrollTop = 0;
   }
 
-  shots.forEach(function (shot, index) {
+  galleries.forEach(gallery => gallery.forEach(function (shot, index) {
     if (shot.parentElement.parentElement.classList.contains("repo-flow")) {
       const figure = shot.parentElement;
       const fitShot = () => {
@@ -1659,11 +1795,12 @@
     shot.before(button);
     button.append(shot);
     button.addEventListener("click", function () {
+      shots = gallery;
       opener = button;
       showShot(index);
       viewer.showModal();
     });
-  });
+  }));
 
   document.getElementById("shotPrevious").onclick = () => showShot(current - 1);
   document.getElementById("shotNext").onclick = () => showShot(current + 1);
